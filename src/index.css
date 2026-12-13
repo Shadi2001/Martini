@@ -1,0 +1,11 @@
+body {
+  margin: 0;
+  font-family: 'DM Sans', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: #fbfaf7;
+}
+
+::selection {
+  background: #d6b8a8;
+  color: white;
+}
