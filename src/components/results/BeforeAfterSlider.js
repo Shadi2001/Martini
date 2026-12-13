@@ -1,27 +1,26 @@
 import { useState } from 'react';
 
-export default function BeforeAfterSlider({ before, after, variant = 'gallery' }) {
+export default function BeforeAfterSlider({ before, after, subject, variant = 'gallery' }) {
   const isHome = variant === 'home';
   const [position, setPosition] = useState(isHome ? 52 : 50);
-  const offset = `${position}%`;
-  const BeforeImage = isHome ? 'div' : 'span';
-  const Handle = isHome ? 'label' : 'i';
-  const handle = <Handle aria-hidden="true" style={{ left: offset }}>‹ ›</Handle>;
 
   return (
-    <div className={isHome ? 'compare' : undefined}>
-      <img src={after} alt="After" />
-      <BeforeImage style={{ width: offset }}><img src={before} alt="Before" /></BeforeImage>
-      {isHome && handle}
+    <div
+      className={isHome ? 'compare comparisonSlider' : 'comparisonSlider'}
+      style={{ '--reveal-position': `${position}%` }}
+    >
+      <img className="comparisonImage" src={after} alt={subject ? `After treatment: ${subject}` : 'After'} />
+      <img className="comparisonImage comparisonBefore" src={before} alt={subject ? `Before treatment: ${subject}` : 'Before'} />
+      <span className="comparisonDivider" aria-hidden="true" />
+      <span className="comparisonHandle" aria-hidden="true">‹ ›</span>
       <input
         type="range"
         aria-label="Compare before and after"
-        min={isHome ? 10 : 8}
-        max={isHome ? 90 : 92}
+        min="0"
+        max="100"
         value={position}
         onChange={(event) => setPosition(event.target.value)}
       />
-      {!isHome && handle}
       <b>BEFORE</b><b>AFTER</b>
     </div>
   );

@@ -405,51 +405,72 @@ blockquote cite {
   letter-spacing: .15em;
 }
 
-.compare {
+.resultText .link {
+  text-decoration: none;
+}
+
+.resultSource {
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.resultSource a {
+  color: inherit;
+}
+
+.comparisonSlider {
   position: relative;
   overflow: hidden;
 }
 
-.compare>img,.compare>div img {
+.comparisonSlider > .comparisonImage {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.compare>div {
+.comparisonBefore {
+  clip-path: inset(0 calc(100% - var(--reveal-position)) 0 0);
+}
+
+.comparisonDivider {
   position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  overflow: hidden;
-  border-right: 1px solid #fff;
+  inset: 0 auto 0 var(--reveal-position);
+  width: 1px;
+  background: #fff;
+  pointer-events: none;
 }
 
-.compare>div img {
-  width: 62vw;
-  max-width: none;
-  filter: grayscale(.3) brightness(.8);
-}
-
-.compare input {
+.comparisonSlider > input {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  margin: 0;
   opacity: 0;
   cursor: ew-resize;
 }
 
-.compare label {
+.comparisonHandle {
   position: absolute;
   top: 50%;
+  left: clamp(21px, var(--reveal-position), calc(100% - 21px));
   transform: translate(-50%,-50%);
   background: #fff;
+  color: var(--ink);
   border-radius: 50%;
   width: 42px;
   height: 42px;
   display: grid;
   place-items: center;
+  pointer-events: none;
+}
+
+.comparisonSlider:focus-within .comparisonHandle {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
 
 .compare>b {
@@ -703,10 +724,6 @@ blockquote cite {
 
   .compare {
     height: 580px;
-  }
-
-  .compare>div img {
-    width: 100vw;
   }
 
   .foot {
@@ -1044,42 +1061,6 @@ blockquote cite {
   overflow: hidden;
 }
 
-.ba>div>img,.ba>div>span img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.ba>div>span {
-  position: absolute;
-  inset: 0 auto 0 0;
-  overflow: hidden;
-  border-right: 1px solid #fff;
-}
-
-.ba>div>span img {
-  width: 44vw;
-  max-width: none;
-}
-
-.ba input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-}
-
-.ba i {
-  position: absolute;
-  top: 50%;
-  transform: translate(-50%,-50%);
-  background: #fff;
-  color: #111;
-  border-radius: 50%;
-  padding: 12px;
-}
-
 .ba>div>b {
   position: absolute;
   top: 14px;
@@ -1269,10 +1250,6 @@ blockquote cite {
     display: block;
   }
 
-  .ba>div>span img {
-    width: 90vw;
-  }
-
   .infoColumns,.contactGrid {
     grid-template-columns: 1fr;
   }
@@ -1318,10 +1295,6 @@ blockquote cite {
 
   .pageCards,.baGrid {
     grid-template-columns: 1fr;
-  }
-
-  .ba>div>span img {
-    width: 100vw;
   }
 
   .booking {

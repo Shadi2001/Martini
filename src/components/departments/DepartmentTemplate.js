@@ -29,7 +29,9 @@ export default function DepartmentTemplate({ department }) {
         <ServiceGrid items={items.filter((service) => service.featured)} />
       </Container>
       <Container className="dark">
-        <SectionHeading className="" eyebrow="REAL RESULTS">A difference you can <em>feel.</em></SectionHeading>
+        <SectionHeading className="" eyebrow={departmentResults.some((result) => result.source) ? 'PUBLISHED CASE STUDY' : 'REAL RESULTS'}>
+          A difference you can <em>feel.</em>
+        </SectionHeading>
         <ResultsGallery items={departmentResults} />
       </Container>
       <DoctorsGrid departmentId={department.id} />

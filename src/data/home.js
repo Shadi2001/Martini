@@ -81,12 +81,6 @@ export const servicePreviews = [
   };
 });
 
-const featuredResult = results.find(({ departmentId }) => departmentId === 'derma');
-
-export const resultPreview = {
-  procedure: featuredResult.procedure,
-  before: featuredResult.before.replace('w=900&q=80', 'w=1000&q=85'),
-  after: featuredResult.after.replace('w=900&q=80', 'w=1000&q=85'),
-};
+export const resultPreview = results.find(({ departmentId }) => departmentId === 'derma');
 
 export const homeHeroImage = images.hero;

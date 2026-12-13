@@ -21,7 +21,9 @@ export default function ServiceDetailPage() {
   if (!department || !service) return <NotFoundPage />;
 
   const relatedServices = services.filter((item) => item.departmentId === department.id && item.id !== service.id).slice(0, 3);
-  const result = results.find((item) => item.departmentId === department.id);
+  const result = results.find((item) =>
+    item.departmentId === department.id && (!item.treatmentSlug || item.treatmentSlug === service.slug)
+  );
 
   return (
     <>
@@ -40,8 +42,8 @@ export default function ServiceDetailPage() {
       <ServiceBenefits benefits={service.benefits} suitableFor={service.suitableFor} treatmentAreas={service.treatmentAreas} />
       {result && (
         <Container className="dark">
-          <div className="kicker">BEFORE &amp; AFTER</div>
-          <ResultsGallery items={[{ ...result, procedure: service.name }]} />
+          <div className="kicker">{result.source ? 'PUBLISHED CASE STUDY' : 'BEFORE & AFTER'}</div>
+          <ResultsGallery items={[result.source ? result : { ...result, procedure: service.name }]} />
         </Container>
       )}
       <ServiceFAQ />
